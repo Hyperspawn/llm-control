@@ -1,0 +1,971 @@
+{
+ "hf_repo": "Hyperspawn/dropbear-motions",
+ "clips": [
+  {
+   "clip": "arm_circles_ts1.19_v6",
+   "description": "a person does arm circles",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/arm_circles_ts1.19_v6.npz"
+  },
+  {
+   "clip": "arms_crossed_ts1.19_v6",
+   "description": "a person crosses their arms",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/arms_crossed_ts1.19_v6.npz"
+  },
+  {
+   "clip": "arms_up_ts1.19_v6",
+   "description": "a person raises both arms above the head",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/arms_up_ts1.19_v6.npz"
+  },
+  {
+   "clip": "beckon_ts1.19_v6",
+   "description": "a person beckons someone to come closer",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/beckon_ts1.19_v6.npz"
+  },
+  {
+   "clip": "bounce_ts1.19_v6",
+   "description": "a person bounces to a beat",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/bounce_ts1.19_v6.npz"
+  },
+  {
+   "clip": "bow_ts1.19_v6",
+   "description": "a person bows politely",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/bow_ts1.19_v6.npz"
+  },
+  {
+   "clip": "boxing_ts1.19_v6",
+   "description": "a person throws a few punches",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/boxing_ts1.19_v6.npz"
+  },
+  {
+   "clip": "calf_raise_ts1.19_v6",
+   "description": "a person rises onto their toes and back down",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/calf_raise_ts1.19_v6.npz"
+  },
+  {
+   "clip": "celebrate_ts1.19_v6",
+   "description": "a person celebrates with a fist pump",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/celebrate_ts1.19_v6.npz"
+  },
+  {
+   "clip": "check_watch_ts1.19_v6",
+   "description": "a person looks at their wrist watch",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/check_watch_ts1.19_v6.npz"
+  },
+  {
+   "clip": "cheer_ts1.19_v6",
+   "description": "a person cheers with both arms raised",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/cheer_ts1.19_v6.npz"
+  },
+  {
+   "clip": "clap_ts1.19_v6",
+   "description": "a person claps their hands",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/clap_ts1.19_v6.npz"
+  },
+  {
+   "clip": "dance_arms_ts1.19_v6",
+   "description": "a person dances with simple arm movements",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/dance_arms_ts1.19_v6.npz"
+  },
+  {
+   "clip": "dance_step_ts1.19_v6",
+   "description": "a person does a simple side step dance",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/dance_step_ts1.19_v6.npz"
+  },
+  {
+   "clip": "disco_ts1.19_v6",
+   "description": "a person does a disco point dance",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/disco_ts1.19_v6.npz"
+  },
+  {
+   "clip": "half_squat_ts1.19_v6",
+   "description": "a person does a shallow squat",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/half_squat_ts1.19_v6.npz"
+  },
+  {
+   "clip": "hands_hips_ts1.19_v6",
+   "description": "a person puts their hands on their hips",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/hands_hips_ts1.19_v6.npz"
+  },
+  {
+   "clip": "idle_shift_ts1.19_v6",
+   "description": "a person stands idle and shifts slightly",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/idle_shift_ts1.19_v6.npz"
+  },
+  {
+   "clip": "jumping_jacks_slow_ts1.19_v6",
+   "description": "a person does slow jumping jacks",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/jumping_jacks_slow_ts1.19_v6.npz"
+  },
+  {
+   "clip": "kick_light_ts1.19_v6",
+   "description": "a person does a light kick forward",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/kick_light_ts1.19_v6.npz"
+  },
+  {
+   "clip": "knee_raise_ts1.19_v6",
+   "description": "a person raises each knee alternately",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/knee_raise_ts1.19_v6.npz"
+  },
+  {
+   "clip": "look_around_ts1.19_v6",
+   "description": "a person looks around curiously",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/look_around_ts1.19_v6.npz"
+  },
+  {
+   "clip": "lunge_ts1.19_v6",
+   "description": "a person steps into a lunge and returns",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/lunge_ts1.19_v6.npz"
+  },
+  {
+   "clip": "march_ts1.19_v6",
+   "description": "a person marches in place",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/march_ts1.19_v6.npz"
+  },
+  {
+   "clip": "one_leg_ts1.19_v6",
+   "description": "a person balances on one leg briefly",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/one_leg_ts1.19_v6.npz"
+  },
+  {
+   "clip": "pick_up_ts1.19_v6",
+   "description": "a person picks up a small object from a table",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/pick_up_ts1.19_v6.npz"
+  },
+  {
+   "clip": "point_forward_ts1.19_v6",
+   "description": "a person points forward with the right hand",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/point_forward_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_forward_ts1.19_v6",
+   "description": "a person pushes something forward with both hands",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/push_forward_ts1.19_v6.npz"
+  },
+  {
+   "clip": "reach_down_ts1.19_v6",
+   "description": "a person bends down and reaches toward the floor",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/reach_down_ts1.19_v6.npz"
+  },
+  {
+   "clip": "reach_forward_ts1.19_v6",
+   "description": "a person reaches forward with the right hand",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/reach_forward_ts1.19_v6.npz"
+  },
+  {
+   "clip": "salute_ts1.19_v6",
+   "description": "a person salutes",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/salute_ts1.19_v6.npz"
+  },
+  {
+   "clip": "scratch_head_ts1.19_v6",
+   "description": "a person scratches their head",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/scratch_head_ts1.19_v6.npz"
+  },
+  {
+   "clip": "shrug_ts1.19_v6",
+   "description": "a person shrugs their shoulders",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/shrug_ts1.19_v6.npz"
+  },
+  {
+   "clip": "side_left_ts1.19_v6",
+   "description": "a person side steps to the left",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/side_left_ts1.19_v6.npz"
+  },
+  {
+   "clip": "side_right_ts1.19_v6",
+   "description": "a person side steps to the right",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/side_right_ts1.19_v6.npz"
+  },
+  {
+   "clip": "squat_ts1.19_k44_v6",
+   "description": "a person squats down and stands up",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/squat_ts1.19_k44_v6.npz"
+  },
+  {
+   "clip": "squat_ts1.19_v6",
+   "description": "a person squats down and stands up",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/squat_ts1.19_v6.npz"
+  },
+  {
+   "clip": "step_fwd_back_ts1.19_v6",
+   "description": "a person steps forward and then back",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/step_fwd_back_ts1.19_v6.npz"
+  },
+  {
+   "clip": "stop_sign_ts1.19_v6",
+   "description": "a person holds up a hand to signal stop",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/stop_sign_ts1.19_v6.npz"
+  },
+  {
+   "clip": "stretch_up_ts1.19_v6",
+   "description": "a person stretches their arms overhead",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/stretch_up_ts1.19_v6.npz"
+  },
+  {
+   "clip": "sway_ts1.19_v6",
+   "description": "a person sways gently to music",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/sway_ts1.19_v6.npz"
+  },
+  {
+   "clip": "tap_foot_ts1.19_v6",
+   "description": "a person taps their foot",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/tap_foot_ts1.19_v6.npz"
+  },
+  {
+   "clip": "think_ts1.19_v6",
+   "description": "a person puts a hand on their chin and thinks",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/think_ts1.19_v6.npz"
+  },
+  {
+   "clip": "thumbs_up_ts1.19_v6",
+   "description": "a person gives a thumbs up",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/thumbs_up_ts1.19_v6.npz"
+  },
+  {
+   "clip": "tired_ts1.19_v6",
+   "description": "a person walks forward tiredly",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/tired_ts1.19_v6.npz"
+  },
+  {
+   "clip": "turn_around_ts1.19_v6",
+   "description": "a person turns around in place",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/turn_around_ts1.19_v6.npz"
+  },
+  {
+   "clip": "twist_ts1.19_v6",
+   "description": "a person twists their torso left and right",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/twist_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_back_ts1.19_v6",
+   "description": "a person walks backward carefully",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/walk_back_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_brisk_ts1.19_v6",
+   "description": "a person walks forward briskly",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_brisk_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_circle_ts1.19_v6",
+   "description": "a person walks in a small circle",
+   "source": "kimodo_gen",
+   "seconds": 8.3,
+   "hf": "motions_v6ts/kimodo_gen/walk_circle_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_look_ts1.19_v6",
+   "description": "a person walks forward looking around",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_look_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_normal_ts1.19_v6",
+   "description": "a person walks forward at a normal pace",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_normal_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_slow_ts1.19_v6",
+   "description": "a person walks forward slowly",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_slow_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_stop_ts1.19_v6",
+   "description": "a person walks forward and then stops",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_stop_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_turn_left_ts1.19_v6",
+   "description": "a person walks forward and turns left",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_turn_left_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_turn_right_ts1.19_v6",
+   "description": "a person walks forward and turns right",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_turn_right_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_wave_ts1.19_v6",
+   "description": "a person walks forward while waving",
+   "source": "kimodo_gen",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_gen/walk_wave_ts1.19_v6.npz"
+  },
+  {
+   "clip": "wave_both_ts1.19_v6",
+   "description": "a person waves with both hands",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/wave_both_ts1.19_v6.npz"
+  },
+  {
+   "clip": "wave_left_ts1.19_v6",
+   "description": "a person waves with the left hand",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/wave_left_ts1.19_v6.npz"
+  },
+  {
+   "clip": "wave_right_ts1.19_v6",
+   "description": "a person waves with the right hand",
+   "source": "kimodo_gen",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_gen/wave_right_ts1.19_v6.npz"
+  },
+  {
+   "clip": "weight_shift_ts1.19_v6",
+   "description": "a person shifts weight from side to side",
+   "source": "kimodo_gen",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_gen/weight_shift_ts1.19_v6.npz"
+  },
+  {
+   "clip": "output_dance_ts1.19_v6",
+   "description": "output dance dance",
+   "source": "kimodo_g1",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_g1/output_dance_ts1.19_v6.npz"
+  },
+  {
+   "clip": "output_high5_ts1.19_v6",
+   "description": "output high5 high five greeting",
+   "source": "kimodo_g1",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_g1/output_high5_ts1.19_v6.npz"
+  },
+  {
+   "clip": "output_jumpjack_ts1.19_v6",
+   "description": "output jumpjack jumping jacks exercise",
+   "source": "kimodo_g1",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_g1/output_jumpjack_ts1.19_v6.npz"
+  },
+  {
+   "clip": "output_walk_ts1.19_v6",
+   "description": "output walk walk forward walking",
+   "source": "kimodo_g1",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_g1/output_walk_ts1.19_v6.npz"
+  },
+  {
+   "clip": "output_wave_ts1.19_v6",
+   "description": "output wave wave hello greeting",
+   "source": "kimodo_g1",
+   "seconds": 5.92,
+   "hf": "motions_v6ts/kimodo_g1/output_wave_ts1.19_v6.npz"
+  },
+  {
+   "clip": "lean_recover_side_ts1.19_v6",
+   "description": "a person leans too far to the side, steps out with one foot and raises the opposite arm to recover balance",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/lean_recover_side_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_back_step_ts1.19_v6",
+   "description": "a person standing is pushed from behind, stumbles one step forward and catches their balance, arms reaching forward",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/push_back_step_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_front_step_ts1.19_v6",
+   "description": "a person standing is pushed in the chest, steps backward and regains balance, arms coming forward",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/push_front_step_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_left_step_ts1.19_v6",
+   "description": "a person standing is pushed from the left side, takes a quick step to the right and catches their balance with their arms",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/push_left_step_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_left_sway_ts1.19_v6",
+   "description": "a person gets a light shove from the left, sways and shifts their weight, arms lifting out briefly, then stands still",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/push_left_sway_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_right_step_ts1.19_v6",
+   "description": "a person standing is pushed from the right side, takes a quick step to the left and catches their balance with their arms",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/push_right_step_ts1.19_v6.npz"
+  },
+  {
+   "clip": "push_right_sway_ts1.19_v6",
+   "description": "a person gets a light shove from the right, sways and shifts their weight, arms lifting out briefly, then stands still",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/push_right_sway_ts1.19_v6.npz"
+  },
+  {
+   "clip": "slip_recover_ts1.19_v6",
+   "description": "a person slips slightly, bends their knees, spreads their arms and steadies themselves",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/slip_recover_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_bump_left_ts1.19_v6",
+   "description": "a person walking forward is bumped from the left, stumbles sideways, recovers their balance and keeps walking",
+   "source": "kimodo_push",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_push/walk_bump_left_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_bump_right_ts1.19_v6",
+   "description": "a person walking forward is bumped from the right, stumbles sideways, recovers their balance and keeps walking",
+   "source": "kimodo_push",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_push/walk_bump_right_ts1.19_v6.npz"
+  },
+  {
+   "clip": "walk_trip_ts1.19_v6",
+   "description": "a person walking forward trips, takes two quick steps and catches their balance with their arms, then keeps walking",
+   "source": "kimodo_push",
+   "seconds": 7.12,
+   "hf": "motions_v6ts/kimodo_push/walk_trip_ts1.19_v6.npz"
+  },
+  {
+   "clip": "windmill_recover_ts1.19_v6",
+   "description": "a person loses their balance backward and swings their arms to recover, then stands upright",
+   "source": "kimodo_push",
+   "seconds": 4.74,
+   "hf": "motions_v6ts/kimodo_push/windmill_recover_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_APT_level1_amass_ts1.19_v6",
+   "description": "APT APT kpop dance easy gentle",
+   "source": "asap_g1",
+   "seconds": 9.1,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_APT_level1_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_APT_level2_amass_ts1.19_v6",
+   "description": "APT APT kpop dance moderate",
+   "source": "asap_g1",
+   "seconds": 5.44,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_APT_level2_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_Bolt_level1_amass_ts1.19_v6",
+   "description": "Bolt Usain Bolt lightning bolt victory pose sprint easy gentle",
+   "source": "asap_g1",
+   "seconds": 5.16,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_Bolt_level1_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_CR7_level1_filter_amass_ts1.19_v6",
+   "description": "CR7 Cristiano Ronaldo siuu goal celebration jump spin easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.7,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_CR7_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_CR7_level2_filter_amass_ts1.19_v6",
+   "description": "CR7 Cristiano Ronaldo siuu goal celebration jump spin moderate",
+   "source": "asap_g1",
+   "seconds": 5.28,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_CR7_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_degree_level1_filter_amass_ts1.19_v6",
+   "description": "jump degree jump and turn in the air spin jump easy gentle",
+   "source": "asap_g1",
+   "seconds": 5.28,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_degree_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_degree_level2_filter_amass_ts1.19_v6",
+   "description": "jump degree jump and turn in the air spin jump moderate",
+   "source": "asap_g1",
+   "seconds": 4.92,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_degree_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_degree_level4_filter_amass_ts1.19_v6",
+   "description": "jump degree jump and turn in the air spin jump hard fast",
+   "source": "asap_g1",
+   "seconds": 5.04,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_degree_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_degree_level5_filter_amass_ts1.19_v6",
+   "description": "jump degree jump and turn in the air spin jump very hard fast",
+   "source": "asap_g1",
+   "seconds": 5.28,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_degree_level5_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_forward_level1_filter_amass_ts1.19_v6",
+   "description": "jump forward jump forward broad jump easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.46,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_forward_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_forward_level2_filter_amass_ts1.19_v6",
+   "description": "jump forward jump forward broad jump moderate",
+   "source": "asap_g1",
+   "seconds": 4.22,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_forward_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_forward_level3_filter_amass_ts1.19_v6",
+   "description": "jump forward jump forward broad jump energetic",
+   "source": "asap_g1",
+   "seconds": 5.04,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_forward_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_forward_level4_filter_amass_ts1.19_v6",
+   "description": "jump forward jump forward broad jump hard fast",
+   "source": "asap_g1",
+   "seconds": 5.4,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_forward_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_jump_forward_level5_filter_amass_ts1.19_v6",
+   "description": "jump forward jump forward broad jump very hard fast",
+   "source": "asap_g1",
+   "seconds": 4.8,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_jump_forward_level5_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_kick_level1_filter_amass_ts1.19_v6",
+   "description": "kick kick with the leg football kick easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.7,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_kick_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_kick_level2_filter_amass_ts1.19_v6",
+   "description": "kick kick with the leg football kick moderate",
+   "source": "asap_g1",
+   "seconds": 3.98,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_kick_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_kick_level3_filter_amass_ts1.19_v6",
+   "description": "kick kick with the leg football kick energetic",
+   "source": "asap_g1",
+   "seconds": 5.4,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_kick_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_Kobe_level1_amass_ts1.19_v6",
+   "description": "Kobe Kobe Bryant basketball fadeaway jump shot easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.92,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_Kobe_level1_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_lebron1_filter_amass_ts1.19_v6",
+   "description": "lebron1 LeBron James basketball dunk celebration",
+   "source": "asap_g1",
+   "seconds": 6.0,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_lebron1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_lebron2_filter_amass_ts1.19_v6",
+   "description": "lebron2 LeBron James basketball chalk toss celebration",
+   "source": "asap_g1",
+   "seconds": 8.26,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_lebron2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_shoot_level1_filter_amass_ts1.19_v6",
+   "description": "shoot shoot a basketball jump shot easy gentle",
+   "source": "asap_g1",
+   "seconds": 5.64,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_shoot_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_shoot_level2_filter_amass_ts1.19_v6",
+   "description": "shoot shoot a basketball jump shot moderate",
+   "source": "asap_g1",
+   "seconds": 4.92,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_shoot_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_shoot_level3_filter_amass_ts1.19_v6",
+   "description": "shoot shoot a basketball jump shot energetic",
+   "source": "asap_g1",
+   "seconds": 4.92,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_shoot_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_side_jump_level1_filter_amass_ts1.19_v6",
+   "description": "side jump jump sideways easy gentle",
+   "source": "asap_g1",
+   "seconds": 3.62,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_side_jump_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_side_jump_level2_filter_amass_ts1.19_v6",
+   "description": "side jump jump sideways moderate",
+   "source": "asap_g1",
+   "seconds": 4.22,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_side_jump_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_side_jump_level3_filter_amass_ts1.19_v6",
+   "description": "side jump jump sideways energetic",
+   "source": "asap_g1",
+   "seconds": 4.34,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_side_jump_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_side_jump_level4_filter_amass_ts1.19_v6",
+   "description": "side jump jump sideways hard fast",
+   "source": "asap_g1",
+   "seconds": 3.98,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_side_jump_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_single_foot_balance_level1_filter_amass_ts1.19_v6",
+   "description": "single foot balance balance on one leg stand on one foot easy gentle",
+   "source": "asap_g1",
+   "seconds": 8.62,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_single_foot_balance_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_single_foot_balance_level2_filter_amass_ts1.19_v6",
+   "description": "single foot balance balance on one leg stand on one foot moderate",
+   "source": "asap_g1",
+   "seconds": 11.56,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_single_foot_balance_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_single_foot_balance_level3_filter_amass_ts1.19_v6",
+   "description": "single foot balance balance on one leg stand on one foot energetic",
+   "source": "asap_g1",
+   "seconds": 10.72,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_single_foot_balance_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_single_foot_balance_level4_filter_amass_ts1.19_v6",
+   "description": "single foot balance balance on one leg stand on one foot hard fast",
+   "source": "asap_g1",
+   "seconds": 10.48,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_single_foot_balance_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_single_foot_jump_level1_filter_amass_ts1.19_v6",
+   "description": "single foot jump hop on one foot easy gentle",
+   "source": "asap_g1",
+   "seconds": 6.24,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_single_foot_jump_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_single_foot_jump_level2_filter_amass_ts1.19_v6",
+   "description": "single foot jump hop on one foot moderate",
+   "source": "asap_g1",
+   "seconds": 6.72,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_single_foot_jump_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_SpiderMan_level2_amass_ts1.19_v6",
+   "description": "SpiderMan Spider-Man superhero crouch web shooting pose moderate",
+   "source": "asap_g1",
+   "seconds": 6.24,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_SpiderMan_level2_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_squat_level1_filter_amass_ts1.19_v6",
+   "description": "squat squat down and stand up easy gentle",
+   "source": "asap_g1",
+   "seconds": 6.24,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_squat_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_squat_level2_filter_amass_ts1.19_v6",
+   "description": "squat squat down and stand up moderate",
+   "source": "asap_g1",
+   "seconds": 7.54,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_squat_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_squat_level3_filter_amass_ts1.19_k44_v6",
+   "description": "squat k44 squat down and stand up energetic",
+   "source": "asap_g1",
+   "seconds": 7.3,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_squat_level3_filter_amass_ts1.19_k44_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_squat_level3_filter_amass_ts1.19_v6",
+   "description": "squat squat down and stand up energetic",
+   "source": "asap_g1",
+   "seconds": 7.3,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_squat_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_back_level1_filter_amass_ts1.19_v6",
+   "description": "step forward back step forward and back easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.7,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_back_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_back_level2_filter_amass_ts1.19_v6",
+   "description": "step forward back step forward and back moderate",
+   "source": "asap_g1",
+   "seconds": 5.52,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_back_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_back_level3_filter_amass_ts1.19_v6",
+   "description": "step forward back step forward and back energetic",
+   "source": "asap_g1",
+   "seconds": 6.0,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_back_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_back_level4_filter_amass_ts1.19_v6",
+   "description": "step forward back step forward and back hard fast",
+   "source": "asap_g1",
+   "seconds": 5.28,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_back_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_forward_level1_filter_amass_ts1.19_v6",
+   "description": "step forward forward step forward twice easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.34,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_forward_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_forward_level2_filter_amass_ts1.19_v6",
+   "description": "step forward forward step forward twice moderate",
+   "source": "asap_g1",
+   "seconds": 5.16,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_forward_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_forward_level3_filter_amass_ts1.19_v6",
+   "description": "step forward forward step forward twice energetic",
+   "source": "asap_g1",
+   "seconds": 5.28,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_forward_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_step_forward_forward_level4_filter_amass_ts1.19_v6",
+   "description": "step forward forward step forward twice hard fast",
+   "source": "asap_g1",
+   "seconds": 5.04,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_step_forward_forward_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_TigerWoods_level1_amass_ts1.19_v6",
+   "description": "TigerWoods Tiger Woods golf swing easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.7,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_TigerWoods_level1_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_walk_level1_filter_amass_ts1.19_v6",
+   "description": "walk walk forward walking easy gentle",
+   "source": "asap_g1",
+   "seconds": 6.0,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_walk_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_walk_level2_filter_amass_ts1.19_v6",
+   "description": "walk walk forward walking moderate",
+   "source": "asap_g1",
+   "seconds": 4.1,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_walk_level2_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_walk_level3_filter_amass_ts1.19_v6",
+   "description": "walk walk forward walking energetic",
+   "source": "asap_g1",
+   "seconds": 5.64,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_walk_level3_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "motions_raw_tairantestbed_smpl_video_walk_level4_filter_amass_ts1.19_v6",
+   "description": "walk walk forward walking hard fast",
+   "source": "asap_g1",
+   "seconds": 5.28,
+   "hf": "motions_v6ts/asap_g1/motions_raw_tairantestbed_smpl_video_walk_level4_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "TairanTestbed_TairanTestbed_CR7_video_CR7_level1_filter_amass_ts1.19_v6",
+   "description": "CR7 video CR7 Cristiano Ronaldo siuu goal celebration jump spin easy gentle",
+   "source": "asap_g1",
+   "seconds": 4.7,
+   "hf": "motions_v6ts/asap_g1/TairanTestbed_TairanTestbed_CR7_video_CR7_level1_filter_amass_ts1.19_v6.npz"
+  },
+  {
+   "clip": "arm_swing",
+   "description": "arm swing swing the arms",
+   "source": "synthetic",
+   "seconds": 10.02,
+   "hf": "motions_v6ts/synthetic/arm_swing.npz"
+  },
+  {
+   "clip": "squat_lite",
+   "description": "squat lite squat down and stand up small squat knee bend",
+   "source": "synthetic",
+   "seconds": 18.02,
+   "hf": "motions_v6ts/synthetic/squat_lite.npz"
+  },
+  {
+   "clip": "stand",
+   "description": "stand stand still idle stop",
+   "source": "synthetic",
+   "seconds": 10.02,
+   "hf": "motions_v6ts/synthetic/stand.npz"
+  },
+  {
+   "clip": "wave_right",
+   "description": "a person waves with the right hand",
+   "source": "synthetic",
+   "seconds": 10.02,
+   "hf": "motions_v6ts/synthetic/wave_right.npz"
+  },
+  {
+   "clip": "wave_right_v2",
+   "description": "wave right wave hello with the right hand wave the right hand hello",
+   "source": "synthetic",
+   "seconds": 11.02,
+   "hf": "motions_v6ts/synthetic/wave_right_v2.npz"
+  },
+  {
+   "clip": "weight_shift",
+   "description": "a person shifts weight from side to side",
+   "source": "synthetic",
+   "seconds": 14.02,
+   "hf": "motions_v6ts/synthetic/weight_shift.npz"
+  },
+  {
+   "clip": "kimodo_walk_cyclic",
+   "description": "kimodo walk cyclic walk forward walking",
+   "source": "motions_cyclic",
+   "seconds": 26.0,
+   "hf": "motions_cyclic/kimodo_walk_cyclic.npz"
+  },
+  {
+   "clip": "kimodo_walk_ts119_cyclic",
+   "description": "kimodo walk cyclic walk forward walking",
+   "source": "motions_cyclic",
+   "seconds": 24.4,
+   "hf": "motions_cyclic/kimodo_walk_ts119_cyclic.npz"
+  }
+ ]
+}
