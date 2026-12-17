@@ -18,6 +18,7 @@ performs it. Read `safety.md` in this folder before the first `perform`.
 | `perform(text)` | ask for one motion. One prompt in flight at a time. |
 | `prompt_status(name)` | follow it: waiting for clip, clip ready, spliced, or refused |
 | `robot_pose()` | root position, to check the robot is upright and where it is |
+| `run_routine(steps)` | up to 6 motions in a row, with the checks below done for you between steps |
 
 ## Procedure
 
@@ -32,6 +33,13 @@ performs it. Read `safety.md` in this folder before the first `perform`.
 6. Verify after it is spliced: wait the clip length (`seconds` from `find_motion`), then `robot_pose()`.
    Root z below about half the starting z means the robot fell. Stop the sequence and report it.
 7. Only then send the next motion.
+
+## Routines
+
+For a sequence ("wave, then squat, then walk forward"), check the wording of each step with `find_motion`, then
+send the whole list to `run_routine`. It does steps 4-7 above for every step and stops on the first refusal, fall
+or timeout. Report `steps_done` of `steps` and the reason in `stopped`. The number of steps finished in a row is
+the routine's task horizon; say it plainly, short or not.
 
 ## Stop conditions
 

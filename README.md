@@ -60,6 +60,7 @@ claude mcp add dropbear -- python /path/to/llm-control/mcp_server.py --live http
 | `perform` | sends one sentence to the live session. Refused unless physics is armed, and one at a time |
 | `prompt_status` | waiting for clip, clip ready, spliced, or refused by the speed gate (with the motor it names) |
 | `robot_pose` | root position and sim time from the live session |
+| `run_routine` | up to 6 motions in a row; stops on a refusal, a fall or a timeout and says how many steps finished |
 
 No tool sends joint angles or reaches a motor. The server refuses a live session on another machine unless started
 with `--allow-remote`. The procedure, checks and stop conditions an agent should follow are in

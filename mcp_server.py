@@ -11,6 +11,7 @@ Tools
   perform(text)            send a sentence to the live session (one at a time)
   prompt_status(name)      clip ready? spliced? refused by the speed gate?
   robot_pose()             root position and time of the simulated robot
+  run_routine(steps)       a short sequence of motions, each checked for refusal and falls before the next
 
 Simulation only. `perform` talks to dropbear-wbc's `tools/live_web.py` (default http://127.0.0.1:8765) and refuses
 any host that is not this machine, unless started with --allow-remote. Nothing here can reach a motor.
@@ -36,6 +37,8 @@ if str(ROOT) not in sys.path:
 PROTOCOL = "2025-06-18"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 IN_FLIGHT_TIMEOUT_S = 60.0
+ROUTINE_MAX_STEPS = 6
+FALL_Z_FRACTION = 0.5  # root z under this share of the starting z counts as a fall (same as the skill)
 
 
 class ToolError(Exception):
@@ -120,12 +123,25 @@ TOOLS = [
     {"name": "robot_pose",
      "description": "Simulation time and root position (x, y, z in m) of the simulated robot.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "run_routine",
+     "description": "Perform up to 6 motions in order, one sentence each. Each step is sent, followed until spliced, "
+                    "held for its clip length, then checked: a refusal, a fall (root z under half the start) or a "
+                    "timeout stops the routine. Returns a log per step and how many steps finished. Blocks until "
+                    "done, about 15-25 s per generated step.",
+     "inputSchema": {"type": "object", "properties": {
+         "steps": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": ROUTINE_MAX_STEPS},
+         "hold_s": {"type": "number", "minimum": 0, "maximum": 20,
+                    "description": "seconds to wait after each splice; default the matched clip length"},
+         "timeout_s": {"type": "number", "minimum": 5, "maximum": 60, "default": 30,
+                       "description": "per step, from send to splice"}},
+         "required": ["steps"]}},
 ]
 
 
 class Server:
-    def __init__(self, live: Live, ranker_factory=_ranker):
+    def __init__(self, live: Live, ranker_factory=_ranker, sleep=time.sleep, clock=time.monotonic):
         self.live = live
+        self._sleep, self._clock = sleep, clock
         self._ranker_factory = ranker_factory
         self._ranker = None
 
@@ -177,10 +193,63 @@ class Server:
             raise ToolError("no physics state published yet")
         return {"t_s": st.get("t"), "seq": st.get("seq"), "root_xyz_m": p[:3]}
 
+    def _clip_seconds(self, text: str) -> float:
+        try:
+            hits = self.ranker().rank(text, 1)
+            return float(hits[0][1].get("seconds") or 5.0) if hits else 5.0
+        except Exception:  # noqa: BLE001  (ranker is optional; fall back to a fixed hold)
+            return 5.0
+
+    def run_routine(self, steps: list, hold_s: float | None = None, timeout_s: float = 30.0) -> dict:
+        if not isinstance(steps, list) or not 1 <= len(steps) <= ROUTINE_MAX_STEPS:
+            raise ToolError(f"steps must be a list of 1-{ROUTINE_MAX_STEPS} sentences")
+        steps = [str(x).strip() for x in steps]
+        if any(not x or len(x) > 300 for x in steps):
+            raise ToolError("each step must be 1-300 characters")
+        timeout_s = max(5.0, min(60.0, float(timeout_s)))
+        z0 = self.robot_pose()["root_xyz_m"][2]
+        log, t_start, stopped = [], self._clock(), None
+        for i, text in enumerate(steps):
+            rec = {"step": i + 1, "text": text}
+            log.append(rec)
+            try:
+                name = self.perform(text)["name"]
+            except ToolError as e:
+                rec["result"], stopped = "not sent", str(e)
+                break
+            rec["name"], t0 = name, self._clock()
+            while True:
+                st = self.prompt_status(name)
+                if st["state"] in ("spliced", "refused"):
+                    break
+                if self._clock() - t0 > timeout_s:
+                    st = {"state": "timeout"}
+                    break
+                self._sleep(1.0)
+            rec["result"] = st["state"]
+            if st["state"] == "refused":
+                rec["gate"], stopped = st.get("gate"), f"step {i + 1} refused by the speed gate"
+                break
+            if st["state"] == "timeout":
+                stopped = f"step {i + 1} not spliced within {timeout_s:.0f} s"
+                break
+            hold = float(hold_s) if hold_s is not None else min(20.0, self._clip_seconds(text))
+            self._sleep(max(0.0, min(20.0, hold)))
+            z = self.robot_pose()["root_xyz_m"][2]
+            rec["root_z_m"] = round(float(z), 3)
+            if z < FALL_Z_FRACTION * z0:
+                rec["result"], stopped = "fell", f"robot fell during step {i + 1} (root z {z:.2f} m, start {z0:.2f} m)"
+                break
+            rec["result"] = "done"
+        done = sum(r["result"] == "done" for r in log)
+        return {"steps_done": done, "steps": len(steps), "completed": done == len(steps), "stopped": stopped,
+                "start_root_z_m": round(float(z0), 3), "seconds": round(self._clock() - t_start, 1), "log": log}
+
     # JSON-RPC ----------------------------------------------------------------------------------------------------
     def call(self, name: str, args: dict) -> dict:
         fn = {"find_motion": self.find_motion, "session_status": self.session_status, "perform": self.perform,
-              "prompt_status": self.prompt_status, "robot_pose": self.robot_pose}.get(name)
+              "prompt_status": self.prompt_status, "robot_pose": self.robot_pose,
+              "run_routine": self.run_routine}.get(name)
         if fn is None:
             return {"content": [{"type": "text", "text": f"unknown tool {name}"}], "isError": True}
         try:

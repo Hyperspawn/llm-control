@@ -14,6 +14,8 @@ class FakeLive:
     def __init__(self, armed=True):
         self.armed = armed
         self.prompts = []
+        self.z = 0.95
+        self.auto = None  # set to a dict to update each new prompt with it (e.g. spliced at once)
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         self.url = f"http://127.0.0.1:{self.srv.server_address[1]}"
@@ -37,7 +39,7 @@ class FakeLive:
                     self._send({"prompts": fake.prompts, "physics": {"armed": fake.armed, "running": fake.armed,
                                                                      "finished": False}})
                 elif self.path == "/state":
-                    self._send({"seq": 4, "t": 12.5, "p": [0.1, 0.2, 0.95, 0, 0, 0], "q": []})
+                    self._send({"seq": 4, "t": 12.5, "p": [0.1, 0.2, fake.z, 0, 0, 0], "q": []})
                 else:
                     self._send({}, 404)
 
@@ -47,6 +49,8 @@ class FakeLive:
                 name = f"web_{len(fake.prompts) + 1}"
                 fake.prompts.append({"name": name, "text": text, "clip": None, "spliced": None, "gate": None,
                                      "refused": False})
+                if fake.auto:
+                    fake.prompts[-1].update(fake.auto(len(fake.prompts)) if callable(fake.auto) else fake.auto)
                 self._send({"name": name})
 
         return H
@@ -93,7 +97,7 @@ def test_initialize_and_list():
     init = srv.handle({"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}})
     assert init["result"]["capabilities"] == {"tools": {}}
     names = {t["name"] for t in srv.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]}
-    assert names == {"find_motion", "session_status", "perform", "prompt_status", "robot_pose"}
+    assert names == {"find_motion", "session_status", "perform", "prompt_status", "robot_pose", "run_routine"}
     assert srv.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     assert srv.handle({"jsonrpc": "2.0", "id": 2, "method": "nope"})["error"]["code"] == -32601
 
@@ -165,3 +169,66 @@ def test_real_ranker_word_overlap():
     r = ask.Ranker()
     best = r.rank("kick the ball", 3)
     assert len(best) == 3 and all("clip" in c for _, c in best)
+
+
+class FakeTime:
+    def __init__(self):
+        self.t = 0.0
+        self.slept = []
+
+    def sleep(self, s):
+        self.slept.append(s)
+        self.t += s
+
+    def clock(self):
+        return self.t
+
+
+def routine_server(url, ft):
+    return ms.Server(ms.Live(url), ranker_factory=StubRanker, sleep=ft.sleep, clock=ft.clock)
+
+
+def test_routine_runs_every_step(live):
+    live.auto = {"clip": "c", "spliced": 1.0}
+    ft = FakeTime()
+    r = call(routine_server(live.url, ft), "run_routine", steps=["a person waves hello", "a person kicks a ball"])
+    out = r["structuredContent"]
+    assert out["completed"] and out["steps_done"] == 2 and out["stopped"] is None
+    assert [x["result"] for x in out["log"]] == ["done", "done"]
+    assert ft.slept == [4.0, 4.0]  # held for the matched clip length (stub ranker: 4 s)
+    assert [p["text"] for p in live.prompts] == ["a person waves hello", "a person kicks a ball"]
+
+
+def test_routine_stops_on_refusal(live):
+    live.auto = lambda n: ({"refused": True, "gate": "refused: LL_knee would need 1.4x its no-load speed"}
+                           if n == 2 else {"clip": "c", "spliced": 1.0})
+    out = call(routine_server(live.url, FakeTime()), "run_routine",
+               steps=["a person waves", "a person does a backflip", "a person squats"])["structuredContent"]
+    assert out["steps_done"] == 1 and not out["completed"] and "refused" in out["stopped"]
+    assert out["log"][1]["result"] == "refused" and "LL_knee" in out["log"][1]["gate"]
+    assert len(live.prompts) == 2  # the third step was never sent
+
+
+def test_routine_stops_on_fall(live):
+    def auto(n):
+        if n == 1:
+            live.z = 0.3
+        return {"clip": "c", "spliced": 1.0}
+    live.auto = auto
+    out = call(routine_server(live.url, FakeTime()), "run_routine", steps=["a person dances", "a person waves"],
+               hold_s=0)["structuredContent"]
+    assert out["log"][0]["result"] == "fell" and "fell" in out["stopped"] and len(live.prompts) == 1
+
+
+def test_routine_times_out(live):
+    ft = FakeTime()
+    out = call(routine_server(live.url, ft), "run_routine", steps=["a person waves"], timeout_s=5)["structuredContent"]
+    assert out["log"][0]["result"] == "timeout" and out["steps_done"] == 0
+
+
+def test_routine_bounds(live):
+    srv = routine_server(live.url, FakeTime())
+    assert call(srv, "run_routine", steps=[])["isError"]
+    assert call(srv, "run_routine", steps=["a"] * 7)["isError"]
+    assert call(srv, "run_routine", steps=["ok", ""])["isError"]
+    assert live.prompts == []
