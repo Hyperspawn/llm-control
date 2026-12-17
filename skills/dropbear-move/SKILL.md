@@ -23,21 +23,23 @@ performs it. Read `safety.md` in this folder before the first `perform`.
 ## Procedure
 
 1. `session_status()`. If physics is not armed, stop and tell the user to start the live session
-   (`bash tools/live_session.sh` and `python tools/live_web.py` in a dropbear-wbc checkout). Do not retry in a loop.
+   (`bash tools/live_session.sh` in a dropbear-wbc checkout; it starts the web page too). Do not retry in a loop.
 2. Break the request into single motions, one sentence each, in the form the library uses:
    "a person waves hello with the right hand", "a person walks forward", "a person squats down".
 3. For each motion, `find_motion(text)` first. A top score from a Kimodo-generated clip of the same action means the
    tracker has seen it. Prefer that wording.
 4. `robot_pose()` and note z. Then `perform(text)`.
-5. Poll `prompt_status(name)` every 1-2 s. Generation takes 8.5-10.6 s; retrieval about 20 ms.
-6. Verify after it is spliced: wait the clip length (`seconds` from `find_motion`), then `robot_pose()`.
-   Root z below about half the starting z means the robot fell. Stop the sequence and report it.
+5. Poll `prompt_status(name)` every 1-2 s. Generation takes 8.5-10.6 s.
+6. Verify after it is spliced: note `session_status()` physics `restarts`, wait `splice_len_s` from
+   `prompt_status` (about 5 s if it is missing), then check again. A higher `fall` count means the robot fell and
+   the simulator reset it, so its z is back at the start. Root z below about half the starting z also means a
+   fall. Stop the sequence and report it.
 7. Only then send the next motion.
 
 ## Routines
 
 For a sequence ("wave, then squat, then walk forward"), check the wording of each step with `find_motion`, then
-send the whole list to `run_routine`. It does steps 4-7 above for every step and stops on the first refusal, fall
+send the whole list to `run_routine`. It does steps 4-7 above for every step and stops on the first refusal, fall, reset, tool error
 or timeout. Report `steps_done` of `steps` and the reason in `stopped`. The number of steps finished in a row is
 the routine's task horizon; say it plainly, short or not.
 

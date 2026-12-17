@@ -1,8 +1,8 @@
 """Dropbear as tools for a coding agent: an MCP server over stdio, standard library only.
 
 Claude Code, Codex or any MCP client can find a motion in Dropbear's clip library and ask the live session to
-perform it. The agent gets bounded tools, never joint commands: a sentence goes in, the live session generates or
-retrieves the motion, its speed gate can refuse it, and the motor-twin tracker performs it. Same idea as Unitree's
+perform it. The agent gets bounded tools, never joint commands: a sentence goes in, the live session generates the
+motion with Kimodo, its speed gate can refuse it, and the motor-twin tracker performs it. Same idea as Unitree's
 RobotSkills (Dec 2026): skills are folders an agent reads (`skills/`), the robot side only exposes safe verbs.
 
 Tools
@@ -38,6 +38,7 @@ PROTOCOL = "2025-06-18"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 IN_FLIGHT_TIMEOUT_S = 60.0
 ROUTINE_MAX_STEPS = 6
+DEFAULT_HOLD_S = 4.8  # hold when /events has no spliced length: a 4.0 s generated clip plus a small speed-gate stretch
 FALL_Z_FRACTION = 0.5  # root z under this share of the starting z counts as a fall (same as the skill)
 
 
@@ -67,7 +68,7 @@ class Live:
             raise ToolError(f"live session answered {e.code}: {e.read()[:200].decode(errors='replace')}") from e
         except (urllib.error.URLError, OSError, ValueError) as e:
             raise ToolError(f"live session not reachable at {self.url} ({e}). Start it from a dropbear-wbc "
-                            "checkout: bash tools/live_session.sh, then python tools/live_web.py") from e
+                            "checkout: bash tools/live_session.sh (it starts tools/live_web.py too)") from e
 
     def events(self) -> dict:
         return self._req("/events")
@@ -113,7 +114,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "perform",
      "description": "Ask the simulated Dropbear to perform a motion described in one sentence (1-300 chars). The "
-                    "live session generates or retrieves the clip; its speed gate may refuse it. One prompt at a "
+                    "live session generates the clip; its speed gate may refuse it. One prompt at a "
                     "time: call prompt_status until it is spliced or refused before sending the next.",
      "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}},
     {"name": "prompt_status",
@@ -125,13 +126,13 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "run_routine",
      "description": "Perform up to 6 motions in order, one sentence each. Each step is sent, followed until spliced, "
-                    "held for its clip length, then checked: a refusal, a fall (root z under half the start) or a "
-                    "timeout stops the routine. Returns a log per step and how many steps finished. Blocks until "
+                    "held for its spliced length, then checked: a refusal, a fall or reset of the robot, root z under half "
+                    "the start, a tool error or a timeout stops the routine. Returns a log per step and how many steps finished. Blocks until "
                     "done, about 15-25 s per generated step.",
      "inputSchema": {"type": "object", "properties": {
          "steps": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": ROUTINE_MAX_STEPS},
          "hold_s": {"type": "number", "minimum": 0, "maximum": 20,
-                    "description": "seconds to wait after each splice; default the matched clip length"},
+                    "description": "seconds to wait after each splice; default the spliced clip length"},
          "timeout_s": {"type": "number", "minimum": 5, "maximum": 60, "default": 30,
                        "description": "per step, from send to splice"}},
          "required": ["steps"]}},
@@ -193,12 +194,10 @@ class Server:
             raise ToolError("no physics state published yet")
         return {"t_s": st.get("t"), "seq": st.get("seq"), "root_xyz_m": p[:3]}
 
-    def _clip_seconds(self, text: str) -> float:
-        try:
-            hits = self.ranker().rank(text, 1)
-            return float(hits[0][1].get("seconds") or 5.0) if hits else 5.0
-        except Exception:  # noqa: BLE001  (ranker is optional; fall back to a fixed hold)
-            return 5.0
+    def _restarts(self) -> dict | None:
+        """Reference restarts by reason ("fall", "time-out") from /events, or None if live_web.py does not report them."""
+        r = self.live.events().get("physics", {}).get("restarts")
+        return None if r is None else {str(k): int(v) for k, v in r.items()}
 
     def run_routine(self, steps: list, hold_s: float | None = None, timeout_s: float = 30.0) -> dict:
         if not isinstance(steps, list) or not 1 <= len(steps) <= ROUTINE_MAX_STEPS:
@@ -213,30 +212,42 @@ class Server:
             rec = {"step": i + 1, "text": text}
             log.append(rec)
             try:
+                before = self._restarts()
                 name = self.perform(text)["name"]
             except ToolError as e:
                 rec["result"], stopped = "not sent", str(e)
                 break
             rec["name"], t0 = name, self._clock()
-            while True:
-                st = self.prompt_status(name)
-                if st["state"] in ("spliced", "refused"):
+            try:
+                while True:
+                    st = self.prompt_status(name)
+                    if st["state"] in ("spliced", "refused"):
+                        break
+                    if self._clock() - t0 > timeout_s:
+                        st = {"state": "timeout"}
+                        break
+                    self._sleep(1.0)
+                rec["result"] = st["state"]
+                if st["state"] == "refused":
+                    rec["gate"], stopped = st.get("gate"), f"step {i + 1} refused by the speed gate"
                     break
-                if self._clock() - t0 > timeout_s:
-                    st = {"state": "timeout"}
+                if st["state"] == "timeout":
+                    stopped = f"step {i + 1} not spliced within {timeout_s:.0f} s"
                     break
-                self._sleep(1.0)
-            rec["result"] = st["state"]
-            if st["state"] == "refused":
-                rec["gate"], stopped = st.get("gate"), f"step {i + 1} refused by the speed gate"
+                # generated clips are 4.0 s before the speed gate stretches them; live_web.py reports the spliced length
+                hold = float(hold_s) if hold_s is not None else float(st.get("splice_len_s") or DEFAULT_HOLD_S)
+                self._sleep(max(0.0, min(20.0, hold)))
+                after = self._restarts()
+                z = self.robot_pose()["root_xyz_m"][2]
+            except ToolError as e:
+                rec["result"], stopped = "error", f"step {i + 1}: {e}"
                 break
-            if st["state"] == "timeout":
-                stopped = f"step {i + 1} not spliced within {timeout_s:.0f} s"
-                break
-            hold = float(hold_s) if hold_s is not None else min(20.0, self._clip_seconds(text))
-            self._sleep(max(0.0, min(20.0, hold)))
-            z = self.robot_pose()["root_xyz_m"][2]
             rec["root_z_m"] = round(float(z), 3)
+            reset = [k for k in (after or {}) if (after or {}).get(k, 0) > (before or {}).get(k, 0)]
+            if reset:  # the env reset the robot; its root z is back at the start, so z alone would miss this
+                rec["result"] = "fell" if "fall" in reset else "reset"
+                stopped = f"robot {'fell' if 'fall' in reset else 'was reset (' + ', '.join(reset) + ')'} during step {i + 1}"
+                break
             if z < FALL_Z_FRACTION * z0:
                 rec["result"], stopped = "fell", f"robot fell during step {i + 1} (root z {z:.2f} m, start {z0:.2f} m)"
                 break

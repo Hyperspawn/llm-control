@@ -46,7 +46,7 @@ checkout (Isaac Lab 2.2).
 
 ## For coding agents (MCP)
 
-`mcp_server.py` puts the live session behind five bounded tools, so Claude Code, Codex or any MCP client can drive
+`mcp_server.py` puts the live session behind six bounded tools, so Claude Code, Codex or any MCP client can drive
 the simulated robot by sentence. Standard library only.
 
 ```bash
@@ -60,7 +60,7 @@ claude mcp add dropbear -- python /path/to/llm-control/mcp_server.py --live http
 | `perform` | sends one sentence to the live session. Refused unless physics is armed, and one at a time |
 | `prompt_status` | waiting for clip, clip ready, spliced, or refused by the speed gate (with the motor it names) |
 | `robot_pose` | root position and sim time from the live session |
-| `run_routine` | up to 6 motions in a row; stops on a refusal, a fall or a timeout and says how many steps finished |
+| `run_routine` | up to 6 motions in a row; stops on a refusal, a fall or reset, a tool error or a timeout and says how many steps finished |
 
 No tool sends joint angles or reaches a motor. The server refuses a live session on another machine unless started
 with `--allow-remote`. The procedure, checks and stop conditions an agent should follow are in

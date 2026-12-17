@@ -15,6 +15,8 @@ class FakeLive:
         self.armed = armed
         self.prompts = []
         self.z = 0.95
+        self.restarts = {}  # None: an older live_web.py that does not report restarts
+        self.state_ok = True
         self.auto = None  # set to a dict to update each new prompt with it (e.g. spliced at once)
         self.srv = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
@@ -36,9 +38,11 @@ class FakeLive:
 
             def do_GET(self):
                 if self.path == "/events":
-                    self._send({"prompts": fake.prompts, "physics": {"armed": fake.armed, "running": fake.armed,
-                                                                     "finished": False}})
-                elif self.path == "/state":
+                    phys = {"armed": fake.armed, "running": fake.armed, "finished": False}
+                    if fake.restarts is not None:
+                        phys["restarts"] = dict(fake.restarts)
+                    self._send({"prompts": fake.prompts, "physics": phys})
+                elif self.path == "/state" and fake.state_ok:
                     self._send({"seq": 4, "t": 12.5, "p": [0.1, 0.2, fake.z, 0, 0, 0], "q": []})
                 else:
                     self._send({}, 404)
@@ -189,13 +193,13 @@ def routine_server(url, ft):
 
 
 def test_routine_runs_every_step(live):
-    live.auto = {"clip": "c", "spliced": 1.0}
+    live.auto = {"clip": "c", "spliced": 1.0, "splice_len_s": 5.6}
     ft = FakeTime()
     r = call(routine_server(live.url, ft), "run_routine", steps=["a person waves hello", "a person kicks a ball"])
     out = r["structuredContent"]
     assert out["completed"] and out["steps_done"] == 2 and out["stopped"] is None
     assert [x["result"] for x in out["log"]] == ["done", "done"]
-    assert ft.slept == [4.0, 4.0]  # held for the matched clip length (stub ranker: 4 s)
+    assert ft.slept == [5.6, 5.6]  # held for the spliced length live_web.py reports
     assert [p["text"] for p in live.prompts] == ["a person waves hello", "a person kicks a ball"]
 
 
@@ -232,3 +236,44 @@ def test_routine_bounds(live):
     assert call(srv, "run_routine", steps=["a"] * 7)["isError"]
     assert call(srv, "run_routine", steps=["ok", ""])["isError"]
     assert live.prompts == []
+
+
+def test_routine_default_hold_without_splice_length(live):
+    live.auto = {"clip": "c", "spliced": 1.0}
+    ft = FakeTime()
+    call(routine_server(live.url, ft), "run_routine", steps=["a person waves"])
+    assert ft.slept == [ms.DEFAULT_HOLD_S]
+
+
+def test_routine_sees_a_fall_after_the_reset(live):
+    # a fall resets the env: the root is back up at the start height, only the restart count shows it
+    def auto(n):
+        live.restarts = {"fall": 1}
+        return {"clip": "c", "spliced": 1.0}
+    live.auto = auto
+    out = call(routine_server(live.url, FakeTime()), "run_routine", steps=["a person dances", "a person waves"],
+               hold_s=0)["structuredContent"]
+    assert out["log"][0]["result"] == "fell" and out["log"][0]["root_z_m"] == 0.95
+    assert "fell" in out["stopped"] and len(live.prompts) == 1
+
+
+def test_routine_stops_on_time_out_reset(live):
+    live.restarts = {"fall": 2}
+    def auto(n):
+        live.restarts = {"fall": 2, "time-out": 1}
+        return {"clip": "c", "spliced": 1.0}
+    live.auto = auto
+    out = call(routine_server(live.url, FakeTime()), "run_routine", steps=["a person walks", "a person waves"],
+               hold_s=0)["structuredContent"]
+    assert out["log"][0]["result"] == "reset" and "time-out" in out["stopped"]
+
+
+def test_routine_keeps_its_log_on_a_tool_error(live):
+    def auto(n):
+        live.state_ok = False  # /state goes away after the first step is sent
+        return {"clip": "c", "spliced": 1.0}
+    live.auto = auto
+    r = call(routine_server(live.url, FakeTime()), "run_routine", steps=["a person waves", "a person squats"], hold_s=0)
+    out = r["structuredContent"]
+    assert not r.get("isError") and out["log"][0]["result"] == "error" and "step 1" in out["stopped"]
+    assert out["steps_done"] == 0 and len(live.prompts) == 1
