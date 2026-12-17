@@ -44,6 +44,28 @@ number and what is next, is [docs/TEXT_TO_MOTION.md](docs/TEXT_TO_MOTION.md). GR
 [docs/GROOT.md](docs/GROOT.md). Run the live session from a [dropbear-wbc](https://github.com/Hyperspawn/dropbear-wbc)
 checkout (Isaac Lab 2.2).
 
+## For coding agents (MCP)
+
+`mcp_server.py` puts the live session behind five bounded tools, so Claude Code, Codex or any MCP client can drive
+the simulated robot by sentence. Standard library only.
+
+```bash
+claude mcp add dropbear -- python /path/to/llm-control/mcp_server.py --live http://127.0.0.1:8765
+```
+
+| tool | does |
+|---|---|
+| `find_motion` | ranks the 138 library clips for a sentence, offline |
+| `session_status` | whether physics is armed and what prompts are in flight |
+| `perform` | sends one sentence to the live session. Refused unless physics is armed, and one at a time |
+| `prompt_status` | waiting for clip, clip ready, spliced, or refused by the speed gate (with the motor it names) |
+| `robot_pose` | root position and sim time from the live session |
+
+No tool sends joint angles or reaches a motor. The server refuses a live session on another machine unless started
+with `--allow-remote`. The procedure, checks and stop conditions an agent should follow are in
+[skills/dropbear-move/SKILL.md](skills/dropbear-move/SKILL.md) and [safety.md](skills/dropbear-move/safety.md), in
+the Agent Skills format Unitree uses for unitree_robotskills. Tests: `python -m pytest tests`.
+
 ## What this does not prove
 
 - Everything here runs in simulation, on a motor twin built from datasheets. Nothing has run on the real robot.

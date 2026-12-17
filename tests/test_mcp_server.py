@@ -1,0 +1,167 @@
+import io
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+
+import mcp_server as ms
+
+
+class FakeLive:
+    """Stands in for dropbear-wbc tools/live_web.py."""
+
+    def __init__(self, armed=True):
+        self.armed = armed
+        self.prompts = []
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.srv.server_address[1]}"
+
+    def _handler(self):
+        fake = self
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def _send(self, obj, code=200):
+                b = json.dumps(obj).encode()
+                self.send_response(code)
+                self.send_header("Content-Length", str(len(b)))
+                self.end_headers()
+                self.wfile.write(b)
+
+            def do_GET(self):
+                if self.path == "/events":
+                    self._send({"prompts": fake.prompts, "physics": {"armed": fake.armed, "running": fake.armed,
+                                                                     "finished": False}})
+                elif self.path == "/state":
+                    self._send({"seq": 4, "t": 12.5, "p": [0.1, 0.2, 0.95, 0, 0, 0], "q": []})
+                else:
+                    self._send({}, 404)
+
+            def do_POST(self):
+                n = int(self.headers.get("Content-Length", 0))
+                text = json.loads(self.rfile.read(n))["text"]
+                name = f"web_{len(fake.prompts) + 1}"
+                fake.prompts.append({"name": name, "text": text, "clip": None, "spliced": None, "gate": None,
+                                     "refused": False})
+                self._send({"name": name})
+
+        return H
+
+    def close(self):
+        self.srv.shutdown()
+
+
+class StubRanker:
+    how = "stub"
+
+    def rank(self, text, k):
+        clips = [{"clip": "wave_ts1.19_v6", "description": "a person waves hello", "seconds": 4.0,
+                  "source": "kimodo_gen"},
+                 {"clip": "kick_ts1.19_v6", "description": "a person kicks a ball", "seconds": 3.0,
+                  "source": "kimodo_gen"}]
+        return [(0.9 - 0.1 * i, c) for i, c in enumerate(clips[:k])]
+
+
+@pytest.fixture
+def live():
+    f = FakeLive()
+    yield f
+    f.close()
+
+
+def server(url):
+    return ms.Server(ms.Live(url), ranker_factory=StubRanker)
+
+
+def call(srv, tool, **args):
+    out = srv.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": args}})
+    return out["result"]
+
+
+def test_remote_host_refused():
+    with pytest.raises(ValueError):
+        ms.Live("http://10.0.0.5:8765")
+    ms.Live("http://10.0.0.5:8765", allow_remote=True)
+
+
+def test_initialize_and_list():
+    srv = server("http://127.0.0.1:1")
+    init = srv.handle({"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}})
+    assert init["result"]["capabilities"] == {"tools": {}}
+    names = {t["name"] for t in srv.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]}
+    assert names == {"find_motion", "session_status", "perform", "prompt_status", "robot_pose"}
+    assert srv.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
+    assert srv.handle({"jsonrpc": "2.0", "id": 2, "method": "nope"})["error"]["code"] == -32601
+
+
+def test_find_motion_offline():
+    r = call(server("http://127.0.0.1:1"), "find_motion", text="wave", k=1)
+    assert not r.get("isError")
+    assert r["structuredContent"]["clips"][0]["clip"] == "wave_ts1.19_v6"
+
+
+def test_perform_flow_and_one_at_a_time(live):
+    srv = server(live.url)
+    r = call(srv, "perform", text="a person waves hello")
+    name = r["structuredContent"]["name"]
+    assert call(srv, "prompt_status", name=name)["structuredContent"]["state"] == "waiting for clip"
+    second = call(srv, "perform", text="a person kicks")
+    assert second["isError"] and "in flight" in second["content"][0]["text"]
+    live.prompts[-1]["spliced"] = 3.2
+    assert call(srv, "prompt_status", name=name)["structuredContent"]["state"] == "spliced"
+    assert not call(srv, "perform", text="a person kicks").get("isError")
+
+
+def test_refused_prompt_frees_the_slot(live):
+    srv = server(live.url)
+    name = call(srv, "perform", text="a person does a backflip")["structuredContent"]["name"]
+    live.prompts[-1].update(refused=True, gate="refused: LL_knee would need 1.4x its no-load speed")
+    st = call(srv, "prompt_status", name=name)["structuredContent"]
+    assert st["state"] == "refused" and "LL_knee" in st["gate"]
+    assert not call(srv, "perform", text="a person waves").get("isError")
+
+
+def test_not_armed_sends_nothing():
+    f = FakeLive(armed=False)
+    try:
+        r = call(server(f.url), "perform", text="a person waves")
+        assert r["isError"] and "not armed" in r["content"][0]["text"]
+        assert f.prompts == []
+    finally:
+        f.close()
+
+
+def test_unreachable_session_is_a_tool_error():
+    r = call(server("http://127.0.0.1:1"), "session_status")
+    assert r["isError"] and "not reachable" in r["content"][0]["text"]
+
+
+def test_text_bounds(live):
+    srv = server(live.url)
+    assert call(srv, "perform", text="")["isError"]
+    assert call(srv, "perform", text="x" * 301)["isError"]
+
+
+def test_robot_pose(live):
+    r = call(server(live.url), "robot_pose")["structuredContent"]
+    assert r["root_xyz_m"] == [0.1, 0.2, 0.95] and r["t_s"] == 12.5
+
+
+def test_stdio_loop():
+    srv = server("http://127.0.0.1:1")
+    fin = io.StringIO('{"jsonrpc":"2.0","id":1,"method":"ping"}\nnot json\n\n')
+    fout = io.StringIO()
+    srv.serve(fin, fout)
+    lines = [json.loads(x) for x in fout.getvalue().splitlines()]
+    assert lines[0]["result"] == {} and lines[1]["error"]["code"] == -32700
+
+
+def test_real_ranker_word_overlap():
+    import ask
+    r = ask.Ranker()
+    best = r.rank("kick the ball", 3)
+    assert len(best) == 3 and all("clip" in c for _, c in best)
